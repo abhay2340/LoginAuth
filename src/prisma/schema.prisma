@@ -1,0 +1,26 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../generated/prisma"
+}
+
+datasource db {
+    provider = "mysql"
+}
+
+model User {
+    id       Int       @id @default(autoincrement())
+    email    String    @unique
+    name     String?
+    password String    @db.VarChar(255)
+    sessions Session[]
+}
+
+model Session {
+    id           Int      @id @default(autoincrement())
+    userId       Int
+    refreshToken String   @unique
+    expiresAt    DateTime
+    user         User     @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now())
+}
